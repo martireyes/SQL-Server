@@ -1,0 +1,2 @@
+SELECT 'Plaza Madero' AS suc, Cajero, CAST(DOB AS DATE) AS Fecha, 'CR' AS Tipo, FormattedInvoiceNo AS Numero, VentaTotal FROM [DBFISCAL].[dbo].[hInvoice]
+WHERE DOB between '2024-02-01' AND '2024-02-25' AND FORMA_PAGO = 2

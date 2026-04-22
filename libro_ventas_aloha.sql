@@ -1,0 +1,20 @@
+SELECT 'VILLAMORRA' AS SUC
+,CAST(a.[DOB] AS DATE) AS FECHA
+,a.Cajero AS CAJERO
+,b.CliID AS RUC
+,b.CliName AS CLIENTE
+,CASE WHEN a.FORMA_PAGO=1 AND a.tipo=1 THEN 'FC' WHEN a.FORMA_PAGO=2 AND a.Tipo=1 THEN 'CR' ELSE 'NC' END AS TIPO,[Serie] AS SERIE
+,a.[Counter] AS NUMERO,a.[FormattedInvoiceNo] AS FACTURA
+,a.[ReferenceInvoiceNo] AS REFERENCIA
+,CASE WHEN ROUND(a.Impuesto*100/a.VentaNeta,0) = '0' THEN CAST(a.VentaTotal AS INT) ELSE '0' END AS EXENTAS
+,CASE WHEN ROUND(a.Impuesto*100/a.VentaNeta,0) = '5' THEN CAST(a.VentaNeta AS INT) ELSE '0' END AS GRAVADAS_05
+,CASE WHEN ROUND(a.Impuesto*100/a.VentaNeta,0) = '5' THEN CAST(a.Impuesto AS INT) ELSE '0' END AS IVA_05
+,CASE WHEN ROUND(a.Impuesto*100/a.VentaNeta,0) = '10' THEN CAST(a.VentaNeta AS INT) ELSE '0' END AS GRAVADA_10
+,CASE WHEN ROUND(a.Impuesto*100/a.VentaNeta,0) = '10' THEN CAST(a.Impuesto AS INT) ELSE '0' END AS IVA_10
+,CAST(a.VentaTotal AS INT) AS VENTATOTAL
+,'16614853' AS TIMBRADO
+,CAST(a.ServiceCharge AS INT) AS ServiceCharge
+FROM [DBFISCAL].[dbo].[hInvoice] a
+INNER JOIN [DBFISCAL].[dbo].[Cliente] b ON a.CliID = b.CliID
+WHERE DOB BETWEEN '2024-02-01' AND '2024-02-22'
+ORDER BY FECHA

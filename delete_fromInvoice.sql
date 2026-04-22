@@ -1,0 +1,7 @@
+USE [DBFISCAL]
+GO
+
+INSERT INTO [dbo].[hInvoice]
+SELECT * FROM [dbo].[Invoice]
+WHERE DOB < '2024-04-09'
+GO
